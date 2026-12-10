@@ -1,4 +1,3 @@
-```c
 #include <unistd.h> 
 #include <string.h>
 #define MSG "Bienvenue dans le shell ENSEA.\nPour quitter, tapez 'exit'.\n"
@@ -13,4 +12,4 @@ int main(void) {
     my_print(PROMPT);
     return 0;
 }
-'''
+
