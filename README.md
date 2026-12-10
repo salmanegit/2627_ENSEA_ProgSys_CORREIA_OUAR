@@ -12,5 +12,6 @@
 
 
 ### Question 3 : Gestion de la sortie du shell avec la commande "exit" ou un <ctrl>+d;
+<img width="883" height="135" alt="image" src="https://github.com/user-attachments/assets/4a8b63e5-6e34-4289-ab77-7f3dead3be9a" />
 
 
