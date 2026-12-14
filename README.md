@@ -2,9 +2,9 @@
 
 ### Question 1 : Affichage d'un message d'accueil, suivi d'un prompt simple
 
-Dans cette première étape, l'objectif est d'afficher un message de bienvenue puis un prompt (enseash %) en respectant les contraintes du TP (interdiction de (printf) et utilisation des fonctions sécurisées de (<string.h>).
+L'objectif est d'afficher un message de bienvenue puis un prompt (enseash %) en respectant les contraintes du TP (pas de (printf) et utilisation des fonctions sécurisées de (<string.h>).
 
-Pour cela, nous utilisons l'appel système (write()) sur la sortie standard (STDOUT_FILENO) couplé à (strnlen()) et une constante de sécurité (MAX_MSG_LEN) pour éviter tout dépassement mémoire.
+Nous utilisons l'appel système (write()) sur la sortie standard (STDOUT_FILENO) couplé à (strnlen()) et une constante de sécurité (MAX_MSG_LEN) pour éviter tout dépassement mémoire.
 
 <img width="843" height="131" alt="image" src="https://github.com/user-attachments/assets/22fb3e32-6806-4059-b7ec-c111b89c21ea" />
 
