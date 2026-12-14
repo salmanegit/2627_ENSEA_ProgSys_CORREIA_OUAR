@@ -25,8 +25,8 @@ On teste alors plusieurs commandes valides (`date`, `ls`, `hostname`) puis une c
 
 Dans cette partie, on ajoute deux conditions dans la boucle principale pour quitter le shell proprement avant d'essayer d'exécuter une commande :
 
-- Si l'utilisateur fait `Ctrl+D`, le terminal ferme l'entrée standard et `read_command` renvoie `0` (`nb_read == 0`). On affiche un retour à la ligne puis `Bye bye...` avant de sortir de la boucle avec `break`.
-- Si l'utilisateur tape `exit`, on le détecte avec `strncmp(buffer, EXIT_CMD, BUF_SIZE) == 0`, puis on affiche `Bye bye...` et on sort de la boucle de la même manière.
+Si l'utilisateur fait `Ctrl+D`, le terminal ferme l'entrée standard et `read_command` renvoie `0` (`nb_read == 0`). On affiche un retour à la ligne puis `Bye bye...` avant de sortir de la boucle avec `break`.
+Si l'utilisateur tape `exit`, on le détecte avec `strncmp(buffer, EXIT_CMD, BUF_SIZE) == 0`, puis on affiche `Bye bye...` et on sort de la boucle de la même manière.
 
 On teste alors les deux façons de quitter le shell pour vérifier qu'il affiche bien `Bye bye...` et rend la main au terminal Ubuntu.
 
