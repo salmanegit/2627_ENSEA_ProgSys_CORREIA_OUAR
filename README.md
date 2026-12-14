@@ -2,7 +2,7 @@
 
 ### Question 1 : Affichage d'un message d'accueil, suivi d'un prompt simple
 
-L'objectif est d'afficher un message de bienvenue puis un prompt `enseash %` en respectant les contraintes du TP (pas de (printf)) et utilisation des fonctions sécurisées de `<string.h>`.
+L'objectif est d'afficher un message de bienvenue puis un prompt `enseash %` en respectant les contraintes du TP (pas de `printf`) et utilisation des fonctions sécurisées de `<string.h>`.
 
 Nous utilisons l'appel système `write()` sur la sortie standard `STDOUT_FILENO` couplé à `strnlen()` et une constante de sécurité `MAX_MSG_LEN` pour éviter tout dépassement mémoire.
 
@@ -72,13 +72,13 @@ Ainsi, en revenant sur le terminal on voit [sign : 9] ce qui veut dire que le pr
 <img width="430" height="202" alt="image" src="https://github.com/user-attachments/assets/e76c3208-323e-448b-beca-c8758b47e4a8" />  
 
 
-### Question 5 Mesure du temps d’exécution de la commande en utilisant l’appel clock_gettime 
+### Question 5 : Mesure du temps d’exécution de la commande en utilisant l’appel clock_gettime 
 
 Ici, on va mesurer le temps d'exécution d'un programme en activant un chronomètre avant de lancer la commande (le chrono démarre avant le fork, s'arrête après le wait, et duration est passé en plus aux deux snprintf). On lance ce chrono dans le père car c'est lui qui voit les programmes commencer et finir. De plus, on utilise CLOCK_MONOTONIC car elle est indépendante de l'heure du PC qui peut être modifiée
 
 <img width="437" height="241" alt="image" src="https://github.com/user-attachments/assets/36f45dfc-8a48-47a9-bcec-0de9e0fd5ff3" />
 
-## Question 6 : Exécution d'une commande complexe (avec arguments)
+### Question 6 : Exécution d'une commande complexe (avec arguments)
 
 execlp ne lançait que le nom du programme, sans ses arguments. Ici, on permet au shell d'exécuter des commandes complètes comme `ls -l -a` ou `sleep 2`.
 
@@ -109,7 +109,7 @@ Pour cela, dans le fils, juste avant execvp, on ouvre le fichier avec open, puis
 <img width="433" height="317" alt="image" src="https://github.com/user-attachments/assets/9516b7c2-586e-4829-95f9-ec22594d49d6" />
 
 
-## Question 8 : Gestion de la redirection de type pipe avec ‘|’.
+### Question 8 : Gestion de la redirection de type pipe avec ‘|’.
 
 Ajout du pipe `|` (par exemple `ls | wc -l`) pour envoyer la sortie d'une commande vers l'entrée d'une autre.
 
@@ -121,7 +121,7 @@ Chaque processus ferme les bouts du tube qu'il n'utilise pas, le père compris. 
 
 
 
-### Question 9 : envoi du prompt immédiat avec ‘&’ (exécution de programmes en arrière plan)
+### Question 9 : Envoi du prompt immédiat avec ‘&’ (exécution de programmes en arrière plan)
 
 Avec un `&` à la fin (par exemple `sleep 10 &`), le shell lance la commande sans attendre sa fin : il affiche le numéro du job et son PID, puis rend la main tout de suite. Le prompt indique le nombre de jobs en cours : `enseash [1&] %`.
 
