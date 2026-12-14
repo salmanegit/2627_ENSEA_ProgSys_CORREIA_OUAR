@@ -104,16 +104,12 @@ Dans `execute_command`, le processus fils remplace alors `execlp` par `execvp(ar
 
 ## Question 8 : Gestion de la redirection de type pipe avec ‘|’.
 
-On permet au shell d'enchaîner deux commandes séparées par (`|`), où la sortie de la première commande sert d'entrée à la seconde (par ex `ls | wc -l`).
+## Question 8
 
-La fonction `split_pipe` cherche `|` dans `args` et le remplace par `NULL` pour séparer le tableau en deux commandes distinctes (`left_args` et `right_args`).
+On ajoute la gestion du pipe `|` (par exemple `ls | wc -l`) pour envoyer la sortie d'une commande vers l'entrée d'une autre.
 
-`execute_piped_commands` crée un tube avec `pipe(pipefd)` et lance deux processus fils :
+`split_pipe` coupe la ligne au niveau du `|` en deux tableaux d'arguments (`left_args` et `right_args`). Ensuite, `execute_piped_commands` crée un tube avec `pipe(pipefd)` et lance deux processus fils reliés par `dup2()` : le premier écrit dans `pipefd[1]` et le second lit dans `pipefd[0]`. Le père ferme le tube, attend les deux fils avec `waitpid()`, puis affiche le code de retour de la dernière commande dans le prompt.
 
-Le premier fils redirige sa sortie standard (`STDOUT_FILENO`) vers l'entrée du tube (`pipefd[1]`) avec `dup2()`, ferme les descripteurs du tube et exécute la commande de gauche.
-Le second fils redirige son entrée standard (`STDIN_FILENO`) vers la sortie du tube (`pipefd[0]`) avec `dup2()`, ferme les descripteurs du tube et exécute la commande de droite.
-
-Le père ferme également les deux extrémités du tube, attend la fin des deux fils avec `waitpid()`, et affiche dans le prompt le code de retour de la seconde commande et la durée totale. On teste alors avec `ls -l | grep q` ou `cat liste.txt | wc -l`.
 
 
 
