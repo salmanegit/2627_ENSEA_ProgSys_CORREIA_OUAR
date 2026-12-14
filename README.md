@@ -92,8 +92,3 @@ Dans `execute_command`, le processus fils remplace alors `execlp` par `execvp(ar
 
 
 
-
-
-### Question 6 : Exécution d’une commande complexe (avec arguments)
-
-
