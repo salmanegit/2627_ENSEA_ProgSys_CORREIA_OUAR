@@ -36,15 +36,15 @@ Par exemple, ls fichier_inexistant donne [exit:2].  Le programme a bien tourné,
 [sign:9] :le programme a été tué de l'extérieur par le signal n°9 (SIGKILL).
 
   
-Pour cela, on récupère la variable (status) remplie par (wait(&status)) dans le processus
-père, puis on la décode avec les macros de (<sys/wait.h>) :
-- (WIFEXITED(status)) est vrai si le fils s'est terminé normalement ; (WEXITSTATUS(status))
+Pour cela, on récupère la variable `status` remplie par `wait(&status)` dans le processus
+père, puis on la décode avec les macros de `<sys/wait.h>` :
+- `WIFEXITED(status)` est vrai si le fils s'est terminé normalement ; `WEXITSTATUS(status)`
   donne alors son code de retour ;
-- (WIFSIGNALED(status)) est vrai s'il a été tué par un signal ; (WTERMSIG(status)) donne
+- `WIFSIGNALED(status)` est vrai s'il a été tué par un signal ; `WTERMSIG(status)` donne
   alors le numéro du signal.
 
-Le nouveau prompt est construit avec (snprintf) dans le tableau (current_prompt), passé en
-paramètre à (execute_command), puis affiché avec (write) au tour de boucle suivant.
+Le nouveau prompt est construit avec `snprintf` dans le tableau `current_prompt`, passé en
+paramètre à `execute_command`, puis affiché avec `write` au tour de boucle suivant.
 
 On execute alors différents programmes dans le shell afin d'afficher les différents codes de retour en finissant par le programme yes qui va afficher des y à l'infini.
 
