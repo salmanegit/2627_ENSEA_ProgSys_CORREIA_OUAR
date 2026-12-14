@@ -99,11 +99,12 @@ Dans `execute_command`, le processus fils remplace alors `execlp` par `execvp(ar
 
 ### Question 7 : Gestion des redirections vers stdin et stdout avec ‘<’ et ‘>’ 
 
- '>' : Maintenant, au lieu d'écrire directement sur l'écran, on crée un fichier.txt et c'est dans celui-ci qu'on écrit. Cette modification se fait dans le fils car si le père le faisait il écrirait le prompt dans le fichier et y resterait bloqué pour toutes les prochaines commandes. 
+`>` : Maintenant, au lieu d'écrire directement sur l'écran, on crée un fichier.txt et c'est dans celui-ci qu'on écrit. Cette modification se fait dans le fils car si le père le faisait il écrirait le prompt dans le fichier et y resterait bloqué pour toutes les prochaines commandes. 
 
 
-'<' : Dans l'autre sens, la commande lit depuis un fichier au lieu du clavier (wc -l < fichier.txt compte les lignes du fichier, sans que tu tapes quoi que ce soit).
+`<` : Dans l'autre sens, la commande lit depuis un fichier au lieu du clavier (wc -l < fichier.txt compte les lignes du fichier, sans que tu tapes quoi que ce soit).
 
+Pour cela, dans le fils, juste avant execvp, on ouvre le fichier avec open, puis dup2 fait pointer la sortie standard (descripteur 1) ou l'entrée standard (descripteur 0) vers ce fichier. Le programme lancé écrit ou lit donc dans le fichier sans le savoir. On retire ensuite > ou < et le nom du fichier de la liste des arguments, pour que la commande ne les reçoive pas.
 
 <img width="433" height="317" alt="image" src="https://github.com/user-attachments/assets/9516b7c2-586e-4829-95f9-ec22594d49d6" />
 
