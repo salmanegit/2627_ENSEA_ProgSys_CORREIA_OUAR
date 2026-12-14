@@ -123,6 +123,12 @@ Chaque processus ferme les bouts du tube qu'il n'utilise pas, le père compris. 
 
 ### Question 9 : envoi du prompt immédiat avec ‘&’ (exécution de programmes en arrière plan)
 
+Avec un `&` à la fin (par exemple `sleep 10 &`), le shell lance la commande sans attendre sa fin : il affiche le numéro du job et son PID, puis rend la main tout de suite. Le prompt indique le nombre de jobs en cours : `enseash [1&] %`.
+
+Les jobs sont stockés dans un tableau de structures `BackgroundJob` (PID, commande, heure de lancement). À chaque tour de boucle, `wait4` avec l'option `WNOHANG` vérifie sans bloquer si l'un d'eux est terminé. Si c'est le cas, on affiche `[1]+ Ended: ...` et son code de retour dans le prompt.
+
+On a aussi remplacé `wait` par `wait4(pid, ...)` pour les commandes normales, afin d'attendre le bon fils et de ne pas récupérer par erreur un job en arrière-plan.
+
 <img width="435" height="210" alt="image" src="https://github.com/user-attachments/assets/c97c7b6c-faa5-45d3-a1ed-59c773c4cd1e" />
   
-La fin d'une commande en arrière-plan n'est détectée qu'au tour de boucle suivant, c'est-à-dire quand l'utilisateur valide une commande. La durée affichée va donc jusqu'à ce moment, et non jusqu'à la fin réelle du processus. Une mesure exacte demanderait d'intercepter le signal SIGCHLD.
+La fin d'une commande en arrière-plan n'est détectée qu'au tour de boucle suivant, c'est-à-dire quand l'utilisateur valide une commande. La durée affichée va donc jusqu'à ce moment, et non jusqu'à la fin réelle du processus. Une mesure exacte demanderait d'intercepter le signal `SIGCHLD`.
