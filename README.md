@@ -117,7 +117,8 @@ Ajout du pipe `|` (par exemple `ls | wc -l`) pour envoyer la sortie d'une comman
 
 Chaque processus ferme les bouts du tube qu'il n'utilise pas, le père compris. C'est indispensable : la commande de droite ne reçoit la fin des données que lorsque plus aucun processus n'a le bout écriture ouvert. Sans ces close, wc attendrait indéfiniment, et le shell resterait bloqué.
 
-<img width="790" height="505" alt="image" src="https://github.com/user-attachments/assets/2d60ab15-ef31-4d2e-a5a0-90a9f6a983d8" />
+<img width="464" height="560" alt="image" src="https://github.com/user-attachments/assets/9f49ce79-fdf3-4f60-8549-59539016883b" />
+
 
 
 
