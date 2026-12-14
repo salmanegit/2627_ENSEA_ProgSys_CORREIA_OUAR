@@ -10,6 +10,13 @@ Nous utilisons l'appel système (write()) sur la sortie standard (STDOUT_FILENO)
 
 ### Question 2 : Exécution de la commande saisie et retour au prompt (REPL : read–eval–print loop)
 
+Dans cette partie, on met en place la boucle principale du shell pour lire une commande au clavier, l'exécuter, puis réafficher le prompt (enseash %).
+
+La fonction (read_command) lit ce qui est tapé au clavier avec (read(STDIN_FILENO, ...)) et remplace le retour à la ligne final ('\n') par ('\0') pour que le nom de la commande soit reconnu par le système.
+
+Ensuite, `execute_command` utilise `fork()` pour dupliquer le processus en un père et un fils. Le fils (`pid == 0`) lance la commande demandée via `execlp()`. Si elle n'existe pas, `perror()` affiche l'erreur et `exit(EXIT_FAILURE)` arrête le fils immédiatement. Pendant ce temps, le père attend la fin du fils avec `wait(&status)` avant de réafficher le prompt.
+
+On teste alors plusieurs commandes valides (`date`, `ls`, `hostname`) puis une commande inexistante (`toto`) pour vérifier que le shell affiche l'erreur sans planter et redonne bien la main.
 <img width="871" height="224" alt="image" src="https://github.com/user-attachments/assets/1765a0bb-1fb9-4d64-8ba6-d2abc501299e" />
 
 
@@ -29,18 +36,15 @@ Par exemple, ls fichier_inexistant donne [exit:2].  Le programme a bien tourné,
 [sign:9] :le programme a été tué de l'extérieur par le signal n°9 (SIGKILL).
 
   
-Pour cela, on récupère la variable `status` remplie par `wait(&status)` dans le processus
-père, puis on la décode avec les macros de `<sys/wait.h>` :
-- `WIFEXITED(status)` est vrai si le fils s'est terminé normalement ; `WEXITSTATUS(status)`
+Pour cela, on récupère la variable (status) remplie par (wait(&status)) dans le processus
+père, puis on la décode avec les macros de (<sys/wait.h>) :
+- (WIFEXITED(status)) est vrai si le fils s'est terminé normalement ; (WEXITSTATUS(status))
   donne alors son code de retour ;
-- `WIFSIGNALED(status)` est vrai s'il a été tué par un signal ; `WTERMSIG(status)` donne
+- (WIFSIGNALED(status)) est vrai s'il a été tué par un signal ; (WTERMSIG(status)) donne
   alors le numéro du signal.
 
-Le nouveau prompt est construit avec `snprintf` dans le tableau `current_prompt`, passé en
-paramètre à `execute_command`, puis affiché avec `write` au tour de boucle suivant.
-
-  
-  
+Le nouveau prompt est construit avec (snprintf) dans le tableau (current_prompt), passé en
+paramètre à (execute_command), puis affiché avec (write) au tour de boucle suivant.
 
 On execute alors différents programmes dans le shell afin d'afficher les différents codes de retour en finissant par le programme yes qui va afficher des y à l'infini.
 
