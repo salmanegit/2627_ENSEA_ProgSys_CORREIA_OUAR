@@ -99,7 +99,13 @@ Dans `execute_command`, le processus fils remplace alors `execlp` par `execvp(ar
 
 ### Question 7 : Gestion des redirections vers stdin et stdout avec ‘<’ et ‘>’ 
 
+ '>' : Maintenant, au lieu d'écrire directement sur l'écran, on crée un fichier.txt et c'est dans celui-ci qu'on écrit. Cette modification se fait dans le fils car si le père le faisait il écrirait le prompt dans le fichier et y resterait bloqué pour toutes les prochaines commandes. 
 
+
+'<' : Dans l'autre sens, la commande lit depuis un fichier au lieu du clavier (wc -l < fichier.txt compte les lignes du fichier, sans que tu tapes quoi que ce soit).
+
+
+<img width="433" height="317" alt="image" src="https://github.com/user-attachments/assets/9516b7c2-586e-4829-95f9-ec22594d49d6" />
 
 
 ## Question 8 : Gestion de la redirection de type pipe avec ‘|’.
