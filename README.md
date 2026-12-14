@@ -72,6 +72,11 @@ Ainsi, en revenant sur le terminal on voit [sign : 9] ce qui veut dire que le pr
 <img width="430" height="202" alt="image" src="https://github.com/user-attachments/assets/e76c3208-323e-448b-beca-c8758b47e4a8" />  
 
 
+### Question 5 Mesure du temps d’exécution de la commande en utilisant l’appel clock_gettime 
+
+Ici, on va mesurer le temps d'exécution d'un programme en activant un chronomètre avant de lancer la commande. On lance ce chrono dans le père car c'est lui qui voit les programmes commencer et finir. De plus, on utilise CLOCK_MONOTONIC car elle est indépendante de l'heure du PC qui peut être modifiée
+
+<img width="437" height="241" alt="image" src="https://github.com/user-attachments/assets/36f45dfc-8a48-47a9-bcec-0de9e0fd5ff3" />
 
 
 
