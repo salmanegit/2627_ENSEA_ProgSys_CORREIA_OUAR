@@ -99,7 +99,7 @@ Dans `execute_command`, le processus fils remplace alors `execlp` par `execvp(ar
 
 ### Question 7 : Gestion des redirections vers stdin et stdout avec ‘<’ et ‘>’ 
 
-`>` : Maintenant, au lieu d'écrire directement sur l'écran, on crée un fichier.txt et c'est dans celui-ci qu'on écrit. Cette modification se fait dans le fils car si le père le faisait il écrirait le prompt dans le fichier et y resterait bloqué pour toutes les prochaines commandes. 
+`>` : Maintenant, au lieu d'écrire directement sur l'écran, la sortie de la commande est écrite dans un fichier (créé s'il n'existe pas). Cette modification se fait dans le fils car si le père le faisait il écrirait le prompt dans le fichier et y resterait bloqué pour toutes les prochaines commandes. 
 
 
 `<` : Dans l'autre sens, la commande lit depuis un fichier au lieu du clavier (wc -l < fichier.txt compte les lignes du fichier, sans que tu tapes quoi que ce soit).
@@ -115,8 +115,9 @@ Ajout du pipe `|` (par exemple `ls | wc -l`) pour envoyer la sortie d'une comman
 
 `split_pipe` coupe la ligne au niveau du `|` en deux tableaux d'arguments (`left_args` et `right_args`). `execute_piped_commands` crée un tube avec `pipe(pipefd)` et lance deux processus fils reliés par `dup2()` : le premier écrit dans `pipefd[1]` et le second lit dans `pipefd[0]`. Le père ferme le tube, attend les deux fils avec `waitpid()`, puis affiche le code de retour de la dernière commande dans le prompt.
 
+Chaque processus ferme les bouts du tube qu'il n'utilise pas, le père compris. C'est indispensable : la commande de droite ne reçoit la fin des données que lorsque plus aucun processus n'a le bout écriture ouvert. Sans ces close, wc attendrait indéfiniment, et le shell resterait bloqué.
 
-
+<img width="790" height="505" alt="image" src="https://github.com/user-attachments/assets/2d60ab15-ef31-4d2e-a5a0-90a9f6a983d8" />
 
 
 
