@@ -15,7 +15,7 @@ void display_message(const char *msg) {
     write(STDOUT_FILENO, msg, strnlen(msg, MAX_MSG_LEN));
 }
 
-// lit une ligne au clavier et remplace le \n final par \0
+// lit une ligne et remplace le \n final par \0
 ssize_t read_command(char *buffer) {
     ssize_t nb_read = read(STDIN_FILENO, buffer, BUF_SIZE - 1);  // -1 pour garder la place du \0
     if (nb_read <= 0) {
@@ -46,7 +46,7 @@ void execute_command(const char *cmd) {
 
     // pere
     int status;
-    wait(&status);              // status servira a la Q4
+    wait(&status);              // pour Q4
 }
 
 int main(void) {
@@ -61,7 +61,7 @@ int main(void) {
         if (nb_read == 0) {
             display_message("\n");
             display_message(EXIT_MSG);
-            break;              // Ctrl+D (fin de fichier EOF)
+            break;              // Ctrl+D
         }
         if (nb_read < 0) {
             perror("read");
