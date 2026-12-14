@@ -88,6 +88,8 @@ On ajoute la fonction `parse_command` qui coupe la ligne saisie en mots grâce �
 les cases suivantes contiennent les arguments ;
 la dernière case = `NULL` pour indiquer la fin du tableau.
 
+strtok ne copie pas les mots : il remplace chaque séparateur de la ligne par un \0, et chaque case de args pointe directement sur le début d'un mot dans buffer.
+
 Dans `execute_command`, le processus fils remplace alors `execlp` par `execvp(args[0], args)`, prenant le nom du programme et le tableau complet de ses arguments. On teste ensuite avec des commandes à arguments comme `sleep 2` ou `ls -l` pour vérifier que le shell les exécute et mesure bien leur durée.
 
 <img width="1004" height="406" alt="image" src="https://github.com/user-attachments/assets/8f17c824-1ae0-40ce-a276-7ae34a72a6ac" />
