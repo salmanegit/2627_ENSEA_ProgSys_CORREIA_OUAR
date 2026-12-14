@@ -12,7 +12,7 @@ Nous utilisons l'appel système `write()` sur la sortie standard `STDOUT_FILENO`
 
 Dans cette partie, on met en place la boucle principale du shell pour lire une commande au clavier, l'exécuter, puis réafficher le prompt (enseash %).
 
-La fonction `read_command` lit ce qui est tapé au clavier avec `read(STDIN_FILENO, ...)` et remplace le retour à la ligne final ('\n') par ('\0') pour que le nom de la commande soit reconnu par le système.
+La fonction `read_command` lit ce qui est écrit au clavier avec `read(STDIN_FILENO, ...)` et remplace  ('\n') par ('\0') pour que le nom de la commande soit reconnu par le système.
 
 Ensuite, `execute_command` utilise `fork()` pour dupliquer le processus en un père et un fils. Le fils (`pid == 0`) lance la commande demandée via `execlp()`. Si elle n'existe pas, `perror()` affiche l'erreur et `exit(EXIT_FAILURE)` arrête le fils immédiatement. Pendant ce temps, le père attend la fin du fils avec `wait(&status)` avant de réafficher le prompt.
 
