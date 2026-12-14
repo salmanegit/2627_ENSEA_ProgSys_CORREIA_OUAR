@@ -25,6 +25,15 @@ On teste alors plusieurs commandes valides (`date`, `ls`, `hostname`) puis une c
 
 <img width="436" height="113" alt="image" src="https://github.com/user-attachments/assets/8e1531a4-6195-4221-931b-470dde62aa89" />
 
+## Question 3 : Gestion de la sortie du shell avec la commande "exit" ou Ctrl+D
+
+Dans cette partie, on ajoute deux conditions dans la boucle principale pour quitter le shell proprement avant d'essayer d'exécuter une commande :
+
+- Si l'utilisateur fait `Ctrl+D`, le terminal ferme l'entrée standard et `read_command` renvoie `0` (`nb_read == 0`). On affiche un retour à la ligne puis `Bye bye...` avant de sortir de la boucle avec `break`.
+- Si l'utilisateur tape `exit`, on le détecte avec `strncmp(buffer, EXIT_CMD, BUF_SIZE) == 0`, puis on affiche `Bye bye...` et on sort de la boucle de la même manière.
+
+On teste alors les deux façons de quitter le shell pour vérifier qu'il affiche bien `Bye bye...` et rend la main au terminal Ubuntu.
+
 
 ### Question 4 : Affichage du code de retour (ou du signal) de la commande précédente dans le prompt
 Dans cette partie, on va afficher dans le prompt comment s'est terminée la commande précédente.
