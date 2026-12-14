@@ -80,7 +80,7 @@ Ici, on va mesurer le temps d'exécution d'un programme en activant un chronomè
 
 ## Question 6 : Exécution d'une commande complexe (avec arguments)
 
-`execlp` s'occupait de lancer que le nom du programme sans ses arguments. Ici, on permet au shell d'exécuter des commandes complètes comme `ls -l -a` ou `sleep 2`.
+execlp ne lançait que le nom du programme, sans ses arguments. Ici, on permet au shell d'exécuter des commandes complètes comme `ls -l -a` ou `sleep 2`.
 
 ajout de la fonction `parse_command` qui couoe la ligne saisie en mots grâce à `strtok()` en utilisant l'espace et la tabulation (`" \t"`) comme séparateurs :
 
@@ -89,6 +89,20 @@ les cases suivantes contiennent les arguments ;
 la dernière case = `NULL` pour indiquer la fin du tableau.
 
 Dans `execute_command`, le processus fils remplace alors `execlp` par `execvp(args[0], args)`, prenant le nom du programme et le tableau complet de ses arguments. On teste ensuite avec des commandes à arguments comme `sleep 2` ou `ls -l` pour vérifier que le shell les exécute et mesure bien leur durée.
+
+<img width="1004" height="406" alt="image" src="https://github.com/user-attachments/assets/8f17c824-1ae0-40ce-a276-7ae34a72a6ac" />
+
+
+
+
+### Question 7 : Gestion des redirections vers stdin et stdout avec ‘<’ et ‘>’ 
+
+
+
+
+
+
+
 
 
 
