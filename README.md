@@ -74,7 +74,7 @@ Ainsi, en revenant sur le terminal on voit [sign : 9] ce qui veut dire que le pr
 
 ### Question 5 Mesure du temps d’exécution de la commande en utilisant l’appel clock_gettime 
 
-Ici, on va mesurer le temps d'exécution d'un programme en activant un chronomètre avant de lancer la commande. On lance ce chrono dans le père car c'est lui qui voit les programmes commencer et finir. De plus, on utilise CLOCK_MONOTONIC car elle est indépendante de l'heure du PC qui peut être modifiée
+Ici, on va mesurer le temps d'exécution d'un programme en activant un chronomètre avant de lancer la commande (le chrono démarre avant le fork, s'arrête après le wait, et duration est passé en plus aux deux snprintf). On lance ce chrono dans le père car c'est lui qui voit les programmes commencer et finir. De plus, on utilise CLOCK_MONOTONIC car elle est indépendante de l'heure du PC qui peut être modifiée
 
 <img width="437" height="241" alt="image" src="https://github.com/user-attachments/assets/36f45dfc-8a48-47a9-bcec-0de9e0fd5ff3" />
 
