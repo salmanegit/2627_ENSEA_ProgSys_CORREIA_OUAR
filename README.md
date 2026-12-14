@@ -79,6 +79,6 @@ Ici, on va mesurer le temps d'exécution d'un programme en activant un chronomè
 <img width="437" height="241" alt="image" src="https://github.com/user-attachments/assets/36f45dfc-8a48-47a9-bcec-0de9e0fd5ff3" />
 
 
-
+Question 6 : Exécution d’une commande complexe (avec arguments)
 
 
