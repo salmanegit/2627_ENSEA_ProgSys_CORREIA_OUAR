@@ -1,64 +1,90 @@
-#include <unistd.h> 
+#include <unistd.h>
 #include <string.h>
 #include <stdlib.h>
+#include <stdio.h>      // pour perror et snprintf
 #include <sys/wait.h>
 
-#define MSG "Bienvenue dans le shell ENSEA.\nPour quitter, tapez 'exit'.\n"
+#define WELCOME_MSG "Bienvenue dans le Shell ENSEA.\nPour quitter, tapez 'exit'.\n"
 #define PROMPT "enseash % "
 #define EXIT_MSG "Bye bye...\n"
 #define EXIT_CMD "exit"
-#define MAX_MSG_LEN 1024     // limite de securité
+#define MAX_MSG_LEN 1024
+#define BUF_SIZE 128
 
-void my_print(const char *str) { // const va permettre au texte de ne jamais être modifié
-    write(STDOUT_FILENO, str, strnlen(str, MAX_MSG_LEN));
+void display_message(const char *msg) {
+    write(STDOUT_FILENO, msg, strnlen(msg, MAX_MSG_LEN));
+}
+
+// lit une ligne et remplace le \n final par \0
+ssize_t read_command(char *buffer) {
+    ssize_t nb_read = read(STDIN_FILENO, buffer, BUF_SIZE - 1);  // -1 pour garder la place du \0
+    if (nb_read <= 0) {
+        return nb_read;
+    }
+    if (buffer[nb_read - 1] == '\n') {
+        buffer[nb_read - 1] = '\0';
+    } else {
+        buffer[nb_read] = '\0';
+    }
+    return nb_read;
+}
+
+void execute_command(const char *cmd, char *current_prompt) {
+    pid_t pid = fork();
+
+    if (pid == -1) {
+        perror("fork");
+        return;
+    }
+
+    if (pid == 0) {
+        // fils
+        execlp(cmd, cmd, (char *)NULL);
+        perror(cmd);            // on n'arrive ici que si exec a échoué
+        exit(EXIT_FAILURE);
+    }
+
+    // pere
+    int status;
+    wait(&status);
+
+    // mise à jour du prompt selon la fin du fils
+    if (WIFEXITED(status)) {
+        snprintf(current_prompt, BUF_SIZE, "enseash [exit:%d] %% ", WEXITSTATUS(status));
+    } else if (WIFSIGNALED(status)) {
+        snprintf(current_prompt, BUF_SIZE, "enseash [sign:%d] %% ", WTERMSIG(status));
+    }
 }
 
 int main(void) {
-    char buffer[MAX_MSG_LEN];
-    ssize_t bytes_read;
+    char buffer[BUF_SIZE];
+    char current_prompt[BUF_SIZE] = PROMPT; // prompt initial
 
-    my_print(MSG);
+    display_message(WELCOME_MSG);
 
     while (1) {
-        my_print(PROMPT);
-        bytes_read = read(STDIN_FILENO, buffer, MAX_MSG_LEN - 1);
+        display_message(current_prompt);
 
-        // exit avec ctrl + D
-        if (bytes_read == 0) {
-            my_print("\n");
-            my_print(EXIT_MSG);
-            break;
+        ssize_t nb_read = read_command(buffer);
+        if (nb_read == 0) {
+            display_message("\n");
+            display_message(EXIT_MSG);
+            break;              // Ctrl+D
+        }
+        if (nb_read < 0) {
+            perror("read");
+            break;              // erreur de lecture
+        }
+        if (buffer[0] == '\0') {
+            continue;           // ligne vide
+        }
+        if (strncmp(buffer, EXIT_CMD, BUF_SIZE) == 0) {
+            display_message(EXIT_MSG);
+            break;              // commande exit saisie
         }
 
-    if (bytes_read == 0) {
-            my_print("\n");
-            my_print(EXIT_MSG);
-            break;
-        }
-
-        // Ignore si utilisateur appuie touche Entrée sans rien écrire
-        if (bytes_read == 1) {
-            continue;
-        }
-
-        buffer[bytes_read - 1] = '\0'; // ici le retour à la ligne est remplacé par la fin de chaîne '\0'
-
-        // Quitte le shell si on écrit "exit"
-        if (strncmp(buffer, EXIT_CMD, strnlen(EXIT_CMD, MAX_MSG_LEN)) == 0 && bytes_read == 5) {
-            my_print(EXIT_MSG);
-            break;
-        }
-
-        pid_t pid = fork(); \\ clonage
-        if (pid == 0) {
-            // Le processus fils exécute la commande demandée
-            execlp(buffer, buffer, (char *)NULL);
-            exit(EXIT_FAILURE); // Arrête le fils si la commande n'existe pas
-        } else if (pid > 0) {
-            // Le processus père attend que le fils ait terminé
-            wait(NULL);
-        }
+        execute_command(buffer, current_prompt);
     }
-    return 0;
-}
 
+    return EXIT_SUCCESS;
+}
