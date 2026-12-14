@@ -110,11 +110,9 @@ Dans `execute_command`, le processus fils remplace alors `execlp` par `execvp(ar
 
 ## Question 8 : Gestion de la redirection de type pipe avec ‘|’.
 
-## Question 8
+Ajout du pipe `|` (par exemple `ls | wc -l`) pour envoyer la sortie d'une commande vers l'entrée d'une autre.
 
-On ajoute la gestion du pipe `|` (par exemple `ls | wc -l`) pour envoyer la sortie d'une commande vers l'entrée d'une autre.
-
-`split_pipe` coupe la ligne au niveau du `|` en deux tableaux d'arguments (`left_args` et `right_args`). Ensuite, `execute_piped_commands` crée un tube avec `pipe(pipefd)` et lance deux processus fils reliés par `dup2()` : le premier écrit dans `pipefd[1]` et le second lit dans `pipefd[0]`. Le père ferme le tube, attend les deux fils avec `waitpid()`, puis affiche le code de retour de la dernière commande dans le prompt.
+`split_pipe` coupe la ligne au niveau du `|` en deux tableaux d'arguments (`left_args` et `right_args`). `execute_piped_commands` crée un tube avec `pipe(pipefd)` et lance deux processus fils reliés par `dup2()` : le premier écrit dans `pipefd[1]` et le second lit dans `pipefd[0]`. Le père ferme le tube, attend les deux fils avec `waitpid()`, puis affiche le code de retour de la dernière commande dans le prompt.
 
 
 
