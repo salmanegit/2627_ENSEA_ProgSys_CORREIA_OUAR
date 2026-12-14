@@ -121,7 +121,7 @@ void update_prompt(char *current_prompt, int status, long duration) {
 
 // execute deux commandes reliees par un tube : left_args | right_args
 void execute_piped_commands(char **left_args, char **right_args, char *current_prompt) {
-    if (right_args[0] == NULL) {
+    if (left_args[0] == NULL || right_args[0] == NULL) {
         display_message(MISSING_CMD_MSG);
         return;
     }
