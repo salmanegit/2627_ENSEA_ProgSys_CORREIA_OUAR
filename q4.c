@@ -7,7 +7,7 @@
 #define PROMPT "enseash % "
 #define EXIT_MSG "Bye bye...\n"
 #define EXIT_CMD "exit"
-#define MAX_MSG_LEN 1024 // limite de securité
+#define MAX_MSG_LEN 1024     // limite de securité
 
 void my_print(const char *str) { // const va permettre au texte de ne jamais être modifié
     write(STDOUT_FILENO, str, strnlen(str, MAX_MSG_LEN));
