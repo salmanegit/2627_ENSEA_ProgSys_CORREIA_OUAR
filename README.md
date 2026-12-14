@@ -104,7 +104,7 @@ Dans `execute_command`, le processus fils remplace alors `execlp` par `execvp(ar
 
 ## Question 8 : Gestion de la redirection de type pipe avec ‘|’.
 
-Ici, on permet au shell d'enchaîner deux commandes séparées par (`|`), où la sortie de la première commande sert d'entrée à la seconde (par exemple `ls | wc -l`).
+On permet au shell d'enchaîner deux commandes séparées par (`|`), où la sortie de la première commande sert d'entrée à la seconde (par ex `ls | wc -l`).
 
 La fonction `split_pipe` cherche `|` dans `args` et le remplace par `NULL` pour séparer le tableau en deux commandes distinctes (`left_args` et `right_args`).
 
