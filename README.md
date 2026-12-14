@@ -14,3 +14,52 @@
 ### Question 3 : Gestion de la sortie du shell avec la commande "exit" ou un <ctrl>+d;
 
 <img width="436" height="113" alt="image" src="https://github.com/user-attachments/assets/8e1531a4-6195-4221-931b-470dde62aa89" />
+
+
+### Question 4 
+Dans cette partie, on va afficher dans le prompt comment s'est terminée la commande précédente.
+
+[exit:0] : le programme s'est terminé normalement et signale que tout s'est bien passé.  
+[exit:N] avec N ≠ 0 : le programme s'est terminé de lui-même en signalant une erreur.
+Par exemple, ls fichier_inexistant donne [exit:2].  Le programme a bien tourné, il dit juste que sa tâche a échoué.
+
+[sign:9] :le programme a été tué de l'extérieur par le signal n°9 (SIGKILL).
+
+  
+Pour cela, on récupère la variable `status` remplie par `wait(&status)` dans le processus
+père, puis on la décode avec les macros de `<sys/wait.h>` :
+- `WIFEXITED(status)` est vrai si le fils s'est terminé normalement ; `WEXITSTATUS(status)`
+  donne alors son code de retour ;
+- `WIFSIGNALED(status)` est vrai s'il a été tué par un signal ; `WTERMSIG(status)` donne
+  alors le numéro du signal.
+
+Le nouveau prompt est construit avec `snprintf` dans le tableau `current_prompt`, passé en
+paramètre à `execute_command`, puis affiché avec `write` au tour de boucle suivant.
+
+  
+  
+
+On execute alors différents programmes dans le shell afin d'afficher les différents codes de retour en finissant par le programme yes qui va afficher des y à l'infini.
+
+<img width="445" height="236" alt="image" src="https://github.com/user-attachments/assets/54f7489a-e3fd-4f60-aa8f-0791ed427a02" />
+
+
+
+
+
+<img width="430" height="202" alt="image" src="https://github.com/user-attachments/assets/4d510a04-19e4-450a-a902-979f24cb8949" />  
+
+  
+On ouvre un autre terminal puis on tape  le code permettant de tuer le programme en cours (9 est le numéro de ce signal)
+<img width="1132" height="188" alt="image" src="https://github.com/user-attachments/assets/5c2b920f-e5fd-4cf3-a06a-8e12482ab381" />  
+
+Ainsi, en revenant sur le terminal on voit [sign : 9] ce qui veut dire que le programme a été tué de l'extérieur par le signal n°9 (SIGKILL)
+
+<img width="430" height="202" alt="image" src="https://github.com/user-attachments/assets/e76c3208-323e-448b-beca-c8758b47e4a8" />  
+
+
+
+
+
+
+
