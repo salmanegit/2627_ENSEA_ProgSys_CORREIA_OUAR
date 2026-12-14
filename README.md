@@ -78,6 +78,19 @@ Ici, on va mesurer le temps d'exécution d'un programme en activant un chronomè
 
 <img width="437" height="241" alt="image" src="https://github.com/user-attachments/assets/36f45dfc-8a48-47a9-bcec-0de9e0fd5ff3" />
 
+## Question 6 : Exécution d'une commande complexe (avec arguments)
+
+`execlp` s'occupait de lancer que le nom du programme sans ses arguments. Ici, on permet au shell d'exécuter des commandes complètes comme `ls -l -a` ou `sleep 2`.
+
+On ajoute la fonction `parse_command` qui découpe la ligne saisie en mots grâce à `strtok()` en utilisant l'espace et la tabulation (`" \t"`) comme séparateurs :
+
+- `args[0]` contient le nom de la commande ;
+- les cases suivantes contiennent les arguments ;
+- la dernière case est mise à `NULL` pour indiquer la fin du tableau.
+
+Dans `execute_command`, le processus fils remplace alors `execlp` par `execvp(args[0], args)`, qui prend directement le nom du programme et le tableau complet de ses arguments. On teste ensuite avec des commandes à arguments comme `sleep 2` ou `ls -l` pour vérifier que le shell les exécute et mesure bien leur durée.
+
+
 
 
 
