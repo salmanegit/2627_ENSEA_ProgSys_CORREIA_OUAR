@@ -43,8 +43,7 @@ père, puis on la décode avec les macros de `<sys/wait.h>` :
 - `WIFSIGNALED(status)` est vrai s'il a été tué par un signal ; `WTERMSIG(status)` donne
   alors le numéro du signal.
 
-Le nouveau prompt est construit avec `snprintf` dans le tableau `current_prompt`, passé en
-paramètre à `execute_command`, puis affiché avec `write` au tour de boucle suivant.
+Le prompt est stocké dans un tableau current_prompt déclaré dans main. On le donne à execute_command, qui, une fois la commande terminée, y écrit le nouveau prompt (par exemple enseash [exit:0] % ) grâce à snprintf. Au tour de boucle suivant, main affiche ce tableau : on voit donc le résultat de la commande précédente.
 
 On execute alors différents programmes dans le shell afin d'afficher les différents codes de retour en finissant par le programme yes qui va afficher des y à l'infini.
 
