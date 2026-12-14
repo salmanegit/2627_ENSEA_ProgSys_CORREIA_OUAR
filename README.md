@@ -21,12 +21,12 @@ On teste alors plusieurs commandes valides (`date`, `ls`, `hostname`) puis une c
 
 
 
-### Question 3 : Gestion de la sortie du shell avec la commande "exit" ou un <ctrl>+d;
+### Question 3 : Gestion de la sortie du shell avec la commande "exit" ou un <ctrl>+d
 
 <img width="436" height="113" alt="image" src="https://github.com/user-attachments/assets/8e1531a4-6195-4221-931b-470dde62aa89" />
 
 
-### Question 4 
+### Question 4 : Affichage du code de retour (ou du signal) de la commande précédente dans le prompt
 Dans cette partie, on va afficher dans le prompt comment s'est terminée la commande précédente.
 
 [exit:0] : le programme s'est terminé normalement et signale que tout s'est bien passé.  
