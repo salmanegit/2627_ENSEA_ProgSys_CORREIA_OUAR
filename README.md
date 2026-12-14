@@ -121,5 +121,8 @@ Chaque processus ferme les bouts du tube qu'il n'utilise pas, le père compris. 
 
 
 
+### Question 9 : envoi du prompt immédiat avec ‘&’ (exécution de programmes en arrière plan)
 
-
+<img width="435" height="210" alt="image" src="https://github.com/user-attachments/assets/c97c7b6c-faa5-45d3-a1ed-59c773c4cd1e" />
+  
+La fin d'une commande en arrière-plan n'est détectée qu'au tour de boucle suivant, c'est-à-dire quand l'utilisateur valide une commande. La durée affichée va donc jusqu'à ce moment, et non jusqu'à la fin réelle du processus. Une mesure exacte demanderait d'intercepter le signal SIGCHLD.
